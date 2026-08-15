@@ -1,0 +1,99 @@
+:root {
+  --m: #31c7a2;   /* 主色 mint */
+  --i: #18252a;   /* 主文字 */
+  --u: #718087;   /* 次要文字 */
+  --l: #e6ecec;   /* 分隔线 */
+  --r: #f05252;   /* 危险红 */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #edf2f1;
+  color: var(--i);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.layout { min-height: 100vh; display: grid; grid-template-columns: 290px 1fr; }
+
+.side { background: #153b39; padding: 32px 19px; color: #fff; }
+.brand { font-size: 22px; font-weight: 800; }
+.brand b { color: #5be0bf; }
+.side p { font-size: 12px; color: #aac4c0; line-height: 1.6; margin: 8px 0 24px; }
+.side a { display: block; color: #dff0ed; text-decoration: none; padding: 12px; border-radius: 10px; font-size: 14px; }
+.side a:hover, .side a.active { background: #295755; color: #fff; }
+.group { margin: 20px 12px 6px; color: #8dadA7; font-size: 11px; }
+
+.main { padding: 32px; }
+
+.phone {
+  max-width: 430px;
+  min-height: 760px;
+  margin: auto;
+  background: #fff;
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px #1b343033;
+}
+.status { height: 34px; padding: 10px 22px; font-size: 12px; font-weight: bold; display: flex; justify-content: space-between; }
+.body { padding: 6px 20px 32px; }
+.top { height: 48px; display: flex; align-items: center; justify-content: space-between; }
+.top h1 { font-size: 19px; margin: 0; }
+.back { font-size: 26px; text-decoration: none; color: #28363a; }
+
+.hero { margin: 18px 0; padding: 21px; border-radius: 21px; background: linear-gradient(135deg, #29c8ae, #44b0dc); color: #fff; }
+.hero .lock { font-size: 43px; }
+.hero h2 { margin: 9px 0 4px; font-size: 23px; }
+.hero p, .sub { margin: 0; color: #d9fff8; font-size: 13px; }
+
+.warn { display: flex; gap: 10px; padding: 14px; margin: 14px 0; border-radius: 13px; background: #fff1f1; color: #aa3939; font-size: 13px; line-height: 1.5; }
+
+.buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0; }
+.button { display: block; text-align: center; text-decoration: none; border-radius: 13px; padding: 13px; background: var(--m); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
+.button.alt { background: #e7f7f3; color: #149b7d; }
+.button.static { cursor: default; }
+
+.label { font-size: 12px; color: #829096; margin: 19px 2px 7px; }
+.card { border: 1px solid var(--l); border-radius: 16px; overflow: hidden; }
+
+.row { display: flex; align-items: center; text-decoration: none; color: inherit; min-height: 62px; padding: 12px 14px; border-bottom: 1px solid var(--l); gap: 11px; }
+.row:last-child { border: 0; }
+a.row:hover { background: #f7fbfa; }
+.row.static { cursor: default; }
+.ico { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 11px; background: #ddf8f0; color: #139e7f; }
+.copy { flex: 1; }
+.copy b { font-size: 15px; }
+.copy span { display: block; color: var(--u); font-size: 12px; margin-top: 3px; }
+.arrow { color: #aab5b8; font-size: 21px; }
+.row .val { margin-left: auto; color: #829096; font-size: 13px; flex-shrink: 0; text-align: right; }
+
+.switch { width: 42px; height: 24px; border-radius: 20px; background: #cbd3d5; position: relative; flex-shrink: 0; }
+.switch::after { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 99px; }
+.switch.on { background: var(--m); }
+.switch.on::after { left: 21px; }
+
+.event { display: flex; gap: 10px; padding: 13px 14px; border-bottom: 1px solid var(--l); font-size: 13px; }
+.dot { width: 9px; height: 9px; border-radius: 9px; background: #b8c4c6; margin-top: 4px; }
+.red .dot { background: var(--r); }
+.event time { width: 38px; color: #77858a; }
+
+.setting .row { padding: 16px 12px; }
+.setting .row b { font-size: 16px; }
+
+.code { user-select: all; cursor: text; }
+
+.tip { margin: 12px 0; padding: 12px 14px; border-radius: 12px; background: #f1f6f5; color: #617874; font-size: 12px; line-height: 1.6; }
+
+.note { max-width: 430px; margin: 18px auto; text-align: center; color: #617874; font-size: 12px; }
+
+@media (max-width: 700px) {
+  .layout { display: block; }
+  .side { padding: 14px; position: sticky; top: 0; z-index: 2; }
+  .brand { font-size: 16px; }
+  .side p, .group { display: none; }
+  .side nav { display: flex; gap: 4px; overflow: auto; }
+  .side a { white-space: nowrap; padding: 8px 10px; font-size: 12px; }
+  .main { padding: 14px; }
+  .phone { border-radius: 23px; min-height: calc(100vh - 100px); }
+}
